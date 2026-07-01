@@ -7,10 +7,10 @@
 <!-- 2. プロフィールや連絡先を変更 -->
 ## <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="28"> Hi there
 
-- 🧑‍💻 I'm a web backend & frontend engineer.
-- 🌱 I'm mainly interested in improving legacy software.
-- 🔥 I'm also learning testing, and AI coding!
-- 📫 How to reach me: [X - @yussak](https://twitter.com/yussak213)
+- 🧑‍💻 I'm a Web Backend & Frontend engineer.
+- 🌱 I'm mainly interested in Product Engineering.
+- 🔥 I'm also learning Testing, Software Architecture, and AI coding!
+- 📫 How to reach me: [X - @yussak213](https://twitter.com/yussak213)
 <br>
 
 
