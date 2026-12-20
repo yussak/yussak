@@ -22,8 +22,6 @@
 <br>
 
 
-<!-- 4. GitHub usernameを変更, 2箇所 -->
-<!-- ライトモート：theme=light, ダークモート：theme=vue-dark  -->
 ## 🏃‍♀️ Activities
-<!-- ![GitHub stats](https://github-readme-stats-pied-three-36.vercel.app/api?username=yussak&show_icons=true&theme=vue-dark) -->
-![Top Langs](https://github-readme-stats-pied-three-36.vercel.app/api/top-langs?username=yussak&show_icons=true&theme=vue-dark)
+<!-- ![GitHub stats](./profile/stats.svg) -->
+![Top Langs](./profile/top-langs.svg)
