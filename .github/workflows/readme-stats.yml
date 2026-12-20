@@ -6,13 +6,13 @@ on:
   workflow_dispatch:
 
 jobs:
-  update:
+  generate:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+    outputs:
+      card: ${{ steps.encode.outputs.card }}
     steps:
-      - uses: actions/checkout@v6
-
       - name: Generate top languages card
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
@@ -22,19 +22,26 @@ jobs:
           path: profile/top-langs.svg
           fail_on_error: 'true'
 
-      - name: Generate stats card
-        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
-        with:
-          card: stats
-          core_version: '' # Use the core bundled with the pinned action
-          options: username=${{ github.repository_owner }}&show_icons=true&theme=vue-dark
-          path: profile/stats.svg
-          fail_on_error: 'true'
+      - name: Pass only the language card to the publish job
+        id: encode
+        run: echo "card=$(base64 -w 0 profile/top-langs.svg)" >> "$GITHUB_OUTPUT"
 
-      - name: Commit updated cards
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Commit the updated language card
+        env:
+          CARD: ${{ needs.generate.outputs.card }}
         run: |
-          sed -i 's/[[:space:]]*$//' profile/top-langs.svg profile/stats.svg
-          git add profile/top-langs.svg profile/stats.svg
+          set -o pipefail
+          test -n "$CARD"
+          printf '%s' "$CARD" | base64 --decode | sed 's/[[:space:]]*$//' > profile/top-langs.svg
+          git add profile/top-langs.svg
           if git diff --cached --quiet; then
             exit 0
           fi

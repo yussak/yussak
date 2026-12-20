@@ -23,5 +23,4 @@
 
 
 ## 🏃‍♀️ Activities
-<!-- ![GitHub stats](./profile/stats.svg) -->
 ![Top Langs](./profile/top-langs.svg)
