@@ -1,0 +1,44 @@
+name: Update README stats
+
+on:
+  schedule:
+    - cron: '17 0 * * *' # 09:17 JST
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          core_version: '' # Use the core bundled with the pinned action
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=vue-dark
+          path: profile/top-langs.svg
+          fail_on_error: 'true'
+
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          core_version: '' # Use the core bundled with the pinned action
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=vue-dark
+          path: profile/stats.svg
+          fail_on_error: 'true'
+
+      - name: Commit updated cards
+        run: |
+          sed -i 's/[[:space:]]*$//' profile/top-langs.svg profile/stats.svg
+          git add profile/top-langs.svg profile/stats.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update README stats"
+          git push
