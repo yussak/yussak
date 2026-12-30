@@ -9,7 +9,7 @@
 
 - 🧑‍💻 I'm a Web Backend & Frontend engineer.
 - 🌱 I'm mainly interested in Product Engineering.
-- 🔥 I'm also learning agile, product management.
+- 🔥 I'm also learning about Agile and product management.
 - 📫 How to reach me: [X - @yussak213](https://twitter.com/yussak213)
 <br>
 
