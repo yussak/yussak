@@ -18,7 +18,8 @@
 <!-- ライトモート：theme=light, ダークモート：theme=dark -->
 <!-- アイコンの選択肢一覧：https://arc.net/l/quote/zizyykfh -->
 ## 🌱 Skills
-<img alt="my skills" src="https://skillicons.dev/icons?theme=dark&perline=4&i=js,ts,react,nextjs,ruby,rails,nodejs,express,go,rust,postgres,vitest,docker,aws,terraform,githubactions" /><br>
+<img alt="my skills" src="https://skillicons.dev/icons?theme=dark&perline=6&i=js,ts,react,nextjs,nodejs,express,ruby,rails,go,rust,postgres,vitest,docker,aws,terraform,githubactions" />
+<br>
 
 
 ## 🏃‍♀️ Activities
